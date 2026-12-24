@@ -17,7 +17,7 @@ let authStrategy = process.env.OAUTH_STRATEGY
 
 const callbackURL = process.env.REDIRECT_URL || formatUrl('/auth/redirect')
 if (!authStrategies.includes(authStrategy)) {
-  log.warn(`Invalid oauth strategy ${authStrategy} specific, defaulting to google auth`)
+  log.warn(`Invalid oauth strategy ${authStrategy} specified, defaulting to google auth`)
   authStrategy = 'google'
 }
 
@@ -57,7 +57,7 @@ router.use(session({
 router.use(passport.initialize())
 router.use(passport.session())
 
-// seralize/deseralization methods for extracting user information from the
+// serialize/deserialize methods for extracting user information from the
 // session cookie and adding it to the req.passport object
 passport.serializeUser((user, done) => done(null, user))
 passport.deserializeUser((obj, done) => done(null, obj))

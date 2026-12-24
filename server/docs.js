@@ -55,7 +55,7 @@ async function fetchHTMLForId(id, resourceType, req, drive) {
 
   const {data} = await drive.files.export({
     fileId: id,
-    // text/html exports are not suupported for slideshows
+    // text/html exports are not supported for slideshows
     mimeType: resourceType === 'presentation' ? 'text/plain' : 'text/html'
   })
   return data

@@ -12,7 +12,7 @@ const cache = requireWithFallback('cache/store')
 // delay caching for 1 hour by default after editing, with env var override
 const noCacheDelay = parseInt(process.env.EDIT_CACHE_DELAY, 10) || 60 * 60
 
-exports.get = cache.get // expose the ability to retreive cache data internally
+exports.get = cache.get // expose the ability to retrieve cache data internally
 
 // detects purge requests in the query string
 middlewareRouter.use(async (req, res) => {
