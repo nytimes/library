@@ -13,7 +13,7 @@ const {getAuth} = require('../auth')
 let datastoreClient
 
 // Middleware to record views into Cloud Datastore
-// express-promsie-router will call next() if the return value is 'next'.
+// express-promise-router will call next() if the return value is 'next'.
 router.use(async (req, res) => {
   if (datastoreClient === null) return 'next'
 

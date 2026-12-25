@@ -74,7 +74,7 @@ $(document).ready(function() {
 
     var items = data.map(function(el) {
       var item = el.doc;
-      var folder = (item.folder || {}).prettyName || ''; // lets not try to show a folder if there isn't one
+      var folder = (item.folder || {}).prettyName || ''; // let's not try to show a folder if there isn't one
       var path = item.path ? formatUrl(item.path) : '#';
       return [
       '<li>',
@@ -133,7 +133,7 @@ function personalizeHomepage(userId) {
   fetchHistory('teams', userId, function(data) {
     var expectedLength = $('.teams-cat-list li').length
     var items = data.mostViewed.map(function(el) {
-      // kill existing elements that on the mostViewed list to avoid dupes
+      // kill existing elements that are on the mostViewed list to avoid dupes
       $('ul.teams-cat-list li[data-team-id="' + el.team.id + '"]').detach()
 
       return '<li><a class="button btn-cat" href="' + formatUrl(el.team.path) + '">' + el.team.prettyName + '</a></li>'
